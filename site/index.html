@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Theme boot: runs before first paint so there is never a light/dark flash. -->
+    <style>
+      html { background: #ffffff; color-scheme: light; }
+      html.dark { background: #09090b; color-scheme: dark; }
+    </style>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('zangetsu-theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (_) {
+          /* Storage can be blocked in private contexts — fall back to light. */
+        }
+      })();
+    </script>
+
+    <title>Zangetsu — Anime, movies, manga & light novels in one place</title>
+    <meta
+      name="description"
+      content="Zangetsu brings anime, movies, TV, manga and light novels into one calm, open-source app. Free forever, zero ads, with tracker sync, offline downloads and 4K HDR playback across Android, Android TV, iOS, Apple TV and Windows."
+    />
+    <meta name="theme-color" content="#FFFFFF" id="theme-color-meta" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Krishna Vishwakarma" />
+    <link rel="canonical" href="https://zangetsu.online/" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Google Sans Flex (the same variable family antigravity.google is set in). Preloaded so the
+         headline paints in the right face on first render. -->
+    <link
+      rel="preload"
+      href="/fonts/google-sans-flex-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zangetsu" />
+    <meta property="og:url" content="https://zangetsu.online/" />
+    <meta property="og:title" content="Zangetsu — Everything you watch & read, in one place" />
+    <meta
+      property="og:description"
+      content="Anime, movies, TV, manga and light novels. Tracked, synced and ready to play. Free, open source, zero ads."
+    />
+    <meta property="og:image" content="https://zangetsu.online/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zangetsu — everything you watch and read, in one place." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zangetsu — Everything you watch & read, in one place" />
+    <meta
+      name="twitter:description"
+      content="Anime, movies, TV, manga and light novels. Tracked, synced and ready to play. Free, open source, zero ads."
+    />
+    <meta name="twitter:image" content="https://zangetsu.online/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Zangetsu",
+        "url": "https://zangetsu.online/",
+        "description": "Free, open-source app for anime, movies, series, manga and light novels across Android, Android TV, iOS, Apple TV and Windows.",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Android 5.0+, Android TV, iOS, tvOS, Windows",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "sameAs": [
+          "https://github.com/Spyou/Zangetsu",
+          "https://www.reddit.com/r/ZangetsuOfficial/",
+          "https://discord.gg/hey6vz9kg6",
+          "https://t.me/ZangetsuStream"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

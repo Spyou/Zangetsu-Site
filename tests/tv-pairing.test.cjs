@@ -7,7 +7,7 @@ const {webcrypto}=require('node:crypto');
 const cloud='https://eogwzrlfoercfwcfwlmv.supabase.co',vps='https://sb.zangetsu.online';
 const tick=()=>new Promise(r=>setImmediate(r));
 async function page(name,search,saved){
- const script=fs.readFileSync(path.join(__dirname,'../',name,'index.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+ const script=fs.readFileSync(path.join(__dirname,'../site/public',name,'index.html'),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
  const calls=[],elements={},storage=new Map(saved?[['tvpair',JSON.stringify(saved)]]:[]);
  const element=id=>elements[id]??={value:id==='email'?'fixture@example.invalid':id==='password'?'fixture-password':id==='name'?'Fixture':'',addEventListener(){},querySelectorAll:()=>[]};
  const context={URL,URLSearchParams,Uint8Array,TextEncoder,atob,btoa,crypto:webcrypto,navigator:{userAgent:''},location:{search,hash:'',replace(url){calls.push({redirect:url});}},document:{getElementById:element},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async(url,options)=>{calls.push({url,options});return {ok:true,json:async()=>({ok:true,access_token:'fixture-token',user:{id:'fixture'},session:{accessToken:'fixture'}})};}};
