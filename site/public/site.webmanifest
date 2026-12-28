@@ -1,0 +1,24 @@
+{
+  "name": "Zangetsu — Anime, movies, manga & light novels",
+  "short_name": "Zangetsu",
+  "description": "Track, search, sync and organize anime, movies, series, manga and light novels. Free and open source.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#DC2626",
+  "icons": [
+    {
+      "src": "/brand/zangetsu-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "690x690",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

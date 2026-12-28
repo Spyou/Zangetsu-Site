@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zangetsu — Open Graph card</title>
+    <style>
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 200 800;
+        src: url('../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: #09090b; }
+      body {
+        position: relative;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #fafafa;
+        padding: 58px 64px 54px;
+        display: flex;
+        flex-direction: column;
+      }
+      .glow {
+        position: absolute; right: -120px; top: -180px; width: 640px; height: 640px; border-radius: 999px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.38), transparent 68%);
+      }
+      .glow-2 {
+        position: absolute; left: -160px; bottom: -240px; width: 560px; height: 560px; border-radius: 999px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.16), transparent 68%);
+      }
+      .dots {
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(ellipse at 28% 30%, black 0%, transparent 72%);
+        mask-image: radial-gradient(ellipse at 28% 30%, black 0%, transparent 72%);
+      }
+      .kanji {
+        position: absolute; right: 20px; bottom: -58px; font-family: 'Instrument Serif', serif;
+        font-size: 290px; line-height: 1; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.04);
+      }
+      .top { position: relative; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .brand img { width: 54px; height: 54px; border-radius: 15px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,0.14); }
+      .wordmark { font-size: 31px; font-weight: 800; letter-spacing: -0.055em; }
+      .wordmark span { color: #f87171; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px;
+        border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+        font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.72);
+      }
+      .dot { width: 8px; height: 8px; border-radius: 999px; background: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,0.22); }
+      .content { position: relative; z-index: 2; margin-top: 54px; width: 760px; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.2em; color: #f87171; margin-bottom: 20px;
+      }
+      h1 {
+        font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 92px; line-height: 0.92;
+        letter-spacing: -0.026em; color: #fafafa;
+      }
+      h1 em { font-style: italic; color: #f87171; }
+      .sub { margin-top: 24px; font-size: 22px; line-height: 1.5; color: #a1a1aa; max-width: 600px; font-weight: 500; }
+      .bottom {
+        position: relative; z-index: 2; margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+      }
+      .platforms { display: flex; gap: 8px; flex-wrap: wrap; }
+      .platform {
+        height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 15px; border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.04);
+        font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.72);
+      }
+      .platform i { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; }
+      .url { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: rgba(255,255,255,0.78); }
+
+      /* Poster card */
+      .poster {
+        position: absolute; right: 62px; top: 132px; width: 292px; height: 396px; z-index: 2;
+        border-radius: 30px; overflow: hidden; transform: rotate(4deg);
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: 0 50px 100px -30px rgba(0,0,0,0.9), 0 0 0 10px rgba(255,255,255,0.03);
+        background:
+          radial-gradient(circle at 68% 28%, #ef4444 0 15%, transparent 15.4%),
+          linear-gradient(155deg, #1f1f24 0%, #0c0c0f 52%, #3e1115 100%);
+      }
+      .poster .moon { position: absolute; right: 46px; top: 54px; width: 92px; height: 92px; border-radius: 999px;
+        background: radial-gradient(circle at 35% 32%, #f87171, #dc2626 55%, #991b1b); }
+      .poster .ring { position: absolute; right: 28px; top: 36px; width: 128px; height: 128px; border-radius: 999px; border: 1px solid rgba(248,113,113,0.28); }
+      .poster .slash { position: absolute; left: 50px; top: 26px; width: 210px; height: 2px; transform: rotate(38deg); transform-origin: left center;
+        background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0)); }
+      .poster .mount { position: absolute; left: 0; right: 0; bottom: 0; height: 150px;
+        background: linear-gradient(180deg, transparent, rgba(5,5,7,0.92)); }
+      .poster .kicker { position: absolute; left: 22px; top: 22px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        padding: 6px 10px; border-radius: 999px; background: #dc2626; }
+      .poster .title { position: absolute; left: 22px; bottom: 58px; font-family: 'Instrument Serif', serif; font-size: 46px; line-height: 0.9; letter-spacing: -0.02em; }
+      .poster .meta { position: absolute; left: 22px; bottom: 26px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.62); }
+      .poster .play { position: absolute; right: 22px; bottom: 24px; width: 42px; height: 42px; border-radius: 999px; background: #dc2626;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px -10px rgba(220,38,38,0.9); }
+      .poster .play::after { content: ''; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid white; margin-left: 3px; }
+      .float {
+        position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
+        border-radius: 999px; background: #fafafa; color: #09090b; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+        box-shadow: 0 22px 44px -20px rgba(0,0,0,0.8);
+      }
+      .float b { color: #dc2626; font-weight: 800; }
+      .float.one { right: 292px; top: 108px; transform: rotate(-5deg); }
+      .float.two { right: 44px; top: 474px; transform: rotate(-3deg); }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="glow-2"></div>
+    <div class="dots"></div>
+    <div class="kanji">斬月</div>
+
+    <div class="top">
+      <div class="brand">
+        <img src="../public/brand/zangetsu-mark.png" alt="" />
+        <div class="wordmark">ZANGE<span>†</span>SU</div>
+      </div>
+      <div class="pill"><span class="dot"></span> Free &amp; open source · GPL-3.0</div>
+    </div>
+
+    <div class="content">
+      <div class="eyebrow"><span class="dot"></span> Anime · Movies · Manga · Light Novels</div>
+      <h1>Everything you watch<br />&amp; read, in <em>one place.</em></h1>
+      <p class="sub">Your lists, progress and downloads in sync across every screen. Free forever, zero ads.</p>
+    </div>
+
+    <div class="poster">
+      <div class="ring"></div>
+      <div class="moon"></div>
+      <div class="slash"></div>
+      <div class="mount"></div>
+      <div class="kicker">New season</div>
+      <div class="title">Crimson<br />Moon</div>
+      <div class="meta">2026 · 24 eps · ★ 9.1</div>
+      <div class="play"></div>
+    </div>
+    <div class="float one"><b>4K HDR</b> · Anime4K</div>
+    <div class="float two"><b>78%</b> · Downloading offline</div>
+
+    <div class="bottom">
+      <div class="platforms">
+        <span class="platform"><i></i>Android</span>
+        <span class="platform"><i></i>Android TV</span>
+        <span class="platform"><i></i>iOS</span>
+        <span class="platform"><i></i>Apple TV</span>
+        <span class="platform"><i></i>Windows · Beta</span>
+      </div>
+      <div class="url">zangetsu.online</div>
+    </div>
+  </body>
+</html>
