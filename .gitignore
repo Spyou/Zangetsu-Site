@@ -1,0 +1,18 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Dependencies and build intermediates
+node_modules
+dist
+site/dist
+dist-ssr
+
+# Local / editor files
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
