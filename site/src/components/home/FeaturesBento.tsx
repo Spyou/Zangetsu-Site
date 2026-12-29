@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   Bell,
-  BookOpen,
   CalendarDays,
   Captions,
   Check,
@@ -34,7 +33,7 @@ const cardTitle = 'text-[1.125rem] font-medium leading-[1.25] tracking-[-0.025em
 
 function ChipList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn('mt-5 flex flex-wrap gap-1.5', className)}>
+    <ul className={cn('mt-5 hidden flex-wrap gap-1.5 sm:flex', className)}>
       {items.map((item) => (
         <li
           key={item}
@@ -59,7 +58,7 @@ const playerSpecs = [
 
 function PlayerSpecs() {
   return (
-    <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
+    <div className="mt-6 hidden gap-2.5 sm:grid sm:grid-cols-3">
       {playerSpecs.map((spec) => (
         <div
           key={spec.label}
@@ -90,9 +89,9 @@ function TrackersLogos() {
       {trackers.map((tracker) => (
         <li
           key={tracker.name}
-          className="flex items-center gap-2.5 rounded-[14px] border border-line bg-canvas px-3 py-2.5"
+          className="flex items-center gap-2 rounded-[14px] border border-line bg-canvas px-2 py-2 sm:gap-2.5 sm:px-3 sm:py-2.5"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white">
+          <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white">
             <img
               src={tracker.logo}
               alt=""
@@ -118,8 +117,8 @@ const languages = ['English', 'हिन्दी', '日本語', 'Español', 'Fr
 
 function UpdaterFacts() {
   return (
-    <div className="mt-6 space-y-3">
-      <ul className="grid gap-2 sm:grid-cols-2">
+    <div className="mt-4 space-y-3 sm:mt-6">
+      <ul className="hidden gap-2 sm:grid sm:grid-cols-2">
         {['In-app GitHub updates', 'Stable by default', 'Opt-in beta channel', 'Install over — library kept'].map(
           (item) => (
             <li
@@ -163,7 +162,7 @@ const sourcesSlot = getScreenshot('feature-sources')
 
 export function FeaturesBento() {
   return (
-    <section id="features" aria-labelledby="features-title" className="relative pb-20 md:pb-28">
+    <section id="features" aria-labelledby="features-title" className="relative pb-14 md:pb-28">
       <div className="wrap">
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="eyebrow">The details</span>
@@ -176,7 +175,7 @@ export function FeaturesBento() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+        <div className="mt-8 grid gap-3 sm:gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
           {/* Player + Anime4K */}
           <Reveal className="min-w-0 md:col-span-2 lg:col-span-7">
             <article className={cardShell}>
@@ -187,11 +186,7 @@ export function FeaturesBento() {
                 <h3 className={cardTitle}>4K HDR playback, powered by mpv</h3>
               </div>
               <p className="mt-2.5 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
-                Hardware decoding, crisp HDR output and Anime4K shaders built in. Switch on{' '}
-                <span className="font-semibold text-ink">Sharpen</span>,{' '}
-                <span className="font-semibold text-ink">De-blur</span> or{' '}
-                <span className="font-semibold text-ink">Denoise</span> for cleaner line art and less banding —
-                tuned per device, even when you&apos;re upscaling a 720p source.
+                Tuned per device, so even a 720p source looks clean on a big screen.
               </p>
               <PlayerSpecs />
             </article>
@@ -207,8 +202,7 @@ export function FeaturesBento() {
                 <h3 className={cardTitle}>Start it. Lock your phone. Walk away.</h3>
               </div>
               <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                Queue episodes in 1080p or 4K and let background downloads finish on their own. Segments are
-                stitched into one clean offline file — and after a reinstall, your downloads can come back.
+                Line up a season before you travel and watch it without a connection.
               </p>
               <ChipList
                 items={['Background queue', '1080p & 4K', 'Segments stitched into one file', 'Restorable after reinstall']}
@@ -226,8 +220,7 @@ export function FeaturesBento() {
                 <h3 className={cardTitle}>Watch Party, across the couch or the country</h3>
               </div>
               <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                Open a room, share the invite, and keep playback in sync while you talk in the same
-                place. Pause, seek and react together.
+                Open a room and send the invite. Distance stops mattering.
               </p>
               <ChipList items={['Synced playback', 'Chat in the same room', 'Pause, seek & react together']} />
             </article>
@@ -259,10 +252,9 @@ export function FeaturesBento() {
                 <h3 className={cardTitle}>Incognito Mode</h3>
               </div>
               <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-white/65">
-                One switch pauses watch history, tracker scrobbling and Discord presence — for the
-                session, or until you turn it back off.
+                One switch, for the session or until you turn it back off.
               </p>
-              <ul className="mt-5 space-y-2">
+              <ul className="mt-5 hidden space-y-2 sm:block">
                 {['Watch history paused', 'Tracker scrobbling paused', 'Discord presence hidden'].map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-[13px] font-medium text-white/75">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" aria-hidden="true" />
@@ -287,7 +279,7 @@ export function FeaturesBento() {
                 you finish an episode or chapter. Optional cloud sync carries your library to a new
                 device.
               </p>
-              <div className="mt-6 flex flex-1 items-center">
+              <div className="mt-4 flex flex-1 items-center sm:mt-6">
                 <TrackersLogos />
               </div>
             </article>
@@ -303,8 +295,7 @@ export function FeaturesBento() {
                 <h3 className={cardTitle}>Always current. Always yours.</h3>
               </div>
               <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                Zangetsu updates itself straight from GitHub Releases — stable by default, with an
-                opt-in beta channel. Installing over your current version keeps your library intact.
+                New versions arrive inside the app, and you choose how early you get them.
               </p>
               <UpdaterFacts />
             </article>
@@ -326,12 +317,9 @@ export function FeaturesBento() {
                     <span className="font-semibold text-ink">Settings → Sources</span> — pick an
                     ecosystem, paste the URL and install what you want to watch or read.
                   </p>
-                  <ChipList
-                    items={['Zangetsu JS', 'CloudStream .cs3', 'Aniyomi', 'Mihon', 'LNReader']}
-                  />
                   <Link
                     to="/guide#sources"
-                    className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent-ink"
+                    className="group mt-2 inline-flex min-h-11 items-center sm:mt-5 sm:min-h-0 gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent-ink"
                   >
                     How sources work
                     <ArrowRight
@@ -340,7 +328,7 @@ export function FeaturesBento() {
                     />
                   </Link>
                 </div>
-                <div className="mx-auto w-full max-w-[190px] sm:ml-auto sm:mr-0">
+                <div className="mx-auto hidden w-full max-w-[190px] sm:ml-auto sm:mr-0 sm:block">
                   <ScreenshotFrame slot={sourcesSlot} caption={false} className="w-full" />
                 </div>
               </div>
@@ -352,17 +340,15 @@ export function FeaturesBento() {
             <article className={cardShell}>
               <div className="flex items-center gap-2.5">
                 <span className={iconTile}>
-                  <BookOpen className="h-[17px] w-[17px]" strokeWidth={1.9} aria-hidden="true" />
+                  <Bell className="h-[17px] w-[17px]" strokeWidth={1.9} aria-hidden="true" />
                 </span>
-                <h3 className={cardTitle}>Read beyond the credits</h3>
+                <h3 className={cardTitle}>Never miss a release</h3>
               </div>
               <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                Manga and Light Novel readers live in the same library as your watchlist, with
-                translation and discovery tools that keep the next chapter close.
+                Know when the next episode lands, and read chapters before they reach your language.
               </p>
-              <ul className="mt-5 grid gap-2">
+              <ul className="mt-5 hidden gap-2 sm:grid">
                 {[
-                  { icon: BookOpen, label: 'Manga & Light Novel readers' },
                   { icon: Languages, label: 'Online manga translation' },
                   { icon: Bell, label: 'Episode notifications' },
                   { icon: CalendarDays, label: 'Release schedule calendar' },

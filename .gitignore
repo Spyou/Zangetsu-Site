@@ -16,3 +16,6 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+
+# Full-size screenshot originals; the site uses the .webp files in site/public/screenshots
+site/assets/raw-screenshots/*.png

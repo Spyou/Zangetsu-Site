@@ -2,9 +2,9 @@ import { useId, useRef, useState, type ComponentType, type KeyboardEvent, type S
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Smartphone, Tv } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { getScreenshot, isPortraitSlot, type ScreenshotId } from '../../config/screenshots'
+import { getScreenshot, type ScreenshotId } from '../../config/screenshots'
 import { cn } from '../../lib/ui'
-import { AppleIcon, WindowsIcon } from '../BrandIcons'
+import { WindowsIcon } from '../BrandIcons'
 import { Reveal } from '../Reveal'
 import { ScreenshotFrame } from '../ScreenshotFrame'
 
@@ -13,73 +13,58 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 interface Surface {
   id: string
   tab: string
-  shortTab: string
   icon: IconComponent
   title: string
   accent: string
   description: string
   bullets: string[]
-  ctaLabel: string
-  ctaTo: string
-  screenshot: ScreenshotId
+  ctas: Array<{ label: string; to: string }>
+  /** Leave empty until a real capture exists: the stage then shows the platform icon. */
+  screenshots: ScreenshotId[]
 }
 
 const surfaces: Surface[] = [
   {
-    id: 'android',
-    tab: 'Android Phone',
-    shortTab: 'Phone',
+    id: 'mobile',
+    tab: 'Mobile',
     icon: Smartphone,
     title: 'Made for your pocket.',
-    accent: 'Touch-first, gesture-smart.',
+    accent: 'Android, iPhone and iPad.',
     description:
-      'A clean home feed, a player that gets out of the way and background downloads that keep going after you lock the screen.',
-    bullets: ['Pinch to zoom, swipe to seek', 'Background downloads', 'Android 5.0 and up'],
-    ctaLabel: 'Get the Android APK',
-    ctaTo: '/?platform=android#downloads',
-    screenshot: 'surface-android-phone',
+      'A clean home feed, a player that gets out of the way and downloads that keep going after you lock the screen.',
+    bullets: ['Pinch to zoom, swipe to seek', 'Background downloads', 'iOS beta on TestFlight'],
+    ctas: [
+      { label: 'Get the Android APK', to: '/?platform=android#downloads' },
+      { label: 'Join the iOS beta', to: '/?platform=ios#downloads' },
+    ],
+    screenshots: ['surface-android-phone', 'mobile-overview', 'mobile-search', 'mobile-manga', 'mobile-novels'],
   },
   {
-    id: 'android-tv',
-    tab: 'Android TV',
-    shortTab: 'Android TV',
+    id: 'tv',
+    tab: 'TV',
     icon: Tv,
     title: 'Ten feet away, zero friction.',
-    accent: 'Remote-first from the first tap.',
+    accent: 'Android TV and Apple TV.',
     description:
-      'A proper 10-foot interface built around the D-pad, with big focus rings, a quick menu on a held OK press and QR sign-in for your trackers.',
-    bullets: ['D-pad arrows, OK and Back', 'Hold OK for quick actions', 'QR login for AniList, MAL & Simkl'],
-    ctaLabel: 'Get the TV build',
-    ctaTo: '/?platform=android-tv#downloads',
-    screenshot: 'surface-android-tv',
-  },
-  {
-    id: 'ios',
-    tab: 'iOS & Apple TV',
-    shortTab: 'iOS & tvOS',
-    icon: AppleIcon,
-    title: 'At home on Apple, too.',
-    accent: 'TestFlight on iPhone and iPad.',
-    description:
-      'Native JS sources, the player, downloads and trackers work on iOS. Live Activities keep an eye on downloads from the Lock Screen.',
-    bullets: ['Join via TestFlight', 'Live Activity downloads', 'No CloudStream / Aniyomi / Mihon plugins'],
-    ctaLabel: 'Join the iOS beta',
-    ctaTo: '/?platform=ios#downloads',
-    screenshot: 'surface-ios',
+      'A proper 10-foot interface built around the remote. On Android TV, hold OK for a quick menu and scan a QR code to sign in to your trackers.',
+    bullets: ['Remote-first', 'Hold OK for quick actions', 'QR login for AniList, MAL & Simkl'],
+    ctas: [
+      { label: 'Get the Android TV build', to: '/?platform=android-tv#downloads' },
+      { label: 'Get the Apple TV beta', to: '/?platform=ios#downloads' },
+    ],
+    screenshots: ['surface-android-tv'],
   },
   {
     id: 'windows',
-    tab: 'Windows Desktop Beta',
-    shortTab: 'Windows',
+    tab: 'Windows',
     icon: WindowsIcon,
     title: 'The big screen on your desk.',
     accent: 'A separate community beta.',
     description:
       'Zangetsu for Windows is its own project, built for keyboard and mouse, with a wide library view and synced trackers in a native desktop window.',
     bullets: ['Keyboard & mouse first', 'Installer or portable ZIP', 'Separate Spyou/Zangetsu-Desktop repo'],
-    ctaLabel: 'Get the Windows beta',
-    ctaTo: '/?platform=windows#downloads',
-    screenshot: 'surface-windows',
+    ctas: [{ label: 'Get the Windows beta', to: '/?platform=windows#downloads' }],
+    screenshots: [],
   },
 ]
 
@@ -90,8 +75,7 @@ export function Surfaces() {
   const reduceMotion = useReducedMotion()
   const active = surfaces.find((surface) => surface.id === activeId) ?? surfaces[0]
   const activeIndex = surfaces.findIndex((surface) => surface.id === active.id)
-  const activeSlot = getScreenshot(active.screenshot)
-  const activePortrait = isPortraitSlot(activeSlot)
+  const activeSlots = active.screenshots.map(getScreenshot)
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     let next = activeIndex
@@ -106,12 +90,12 @@ export function Surfaces() {
   }
 
   return (
-    <section id="surfaces" aria-labelledby="surfaces-title" className="relative py-20 md:py-28">
+    <section id="surfaces" aria-labelledby="surfaces-title" className="relative py-14 md:py-28">
       <div className="wrap">
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="eyebrow">Every surface</span>
           <h2 id="surfaces-title" className="section-title mt-3.5 text-ink">
-            One library, four ways to watch.
+            One library, three ways to watch.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
             From the phone in your hand to the TV on the wall — each build is tuned for the screen
@@ -164,13 +148,11 @@ export function Surfaces() {
                       className={cn(
                         'relative z-10 h-4 w-4',
                         selected ? 'text-crimson' : 'text-muted',
-                        surface.id === 'windows' && 'hidden xs:block',
                       )}
                       aria-hidden="true"
                     />
                     <span className="relative z-10">
-                      <span className="sm:hidden">{surface.shortTab}</span>
-                      <span className="hidden sm:inline">{surface.tab}</span>
+                      {surface.tab}
                     </span>
                   </button>
                 )
@@ -187,7 +169,7 @@ export function Surfaces() {
             className="mt-7 rounded-[1.75rem] border border-ink/10 stage-bg p-2.5 shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:p-4 md:mt-8 md:rounded-[2.25rem] dark:border-white/10"
           >
             {/* Panel header */}
-            <div className="flex flex-col gap-5 px-4 pb-5 pt-5 md:flex-row md:items-end md:justify-between md:gap-8 md:px-7 md:pb-6 md:pt-7">
+            <div className="flex flex-col gap-2 px-3 pb-3 pt-4 sm:gap-5 sm:px-4 sm:pb-5 sm:pt-5 md:flex-row md:items-end md:justify-between md:gap-8 md:px-7 md:pb-6 md:pt-7">
               <div className="min-w-0 max-w-2xl">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -205,7 +187,7 @@ export function Surfaces() {
                       <span className="text-[13.5px] font-medium text-muted">{active.accent}</span>
                     </div>
                     <h3 className="section-title-sm mt-3.5 text-ink">{active.title}</h3>
-                    <p className="mt-2.5 hidden max-w-xl text-[0.9375rem] leading-relaxed text-muted sm:block">
+                    <p className="mt-2.5 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
                       {active.description}
                     </p>
                   </motion.div>
@@ -220,7 +202,7 @@ export function Surfaces() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="flex flex-wrap gap-1.5"
+                    className="hidden flex-wrap gap-1.5 sm:flex"
                   >
                     {active.bullets.map((bullet) => (
                       <li
@@ -232,16 +214,21 @@ export function Surfaces() {
                     ))}
                   </motion.ul>
                 </AnimatePresence>
-                <Link
-                  to={active.ctaTo}
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent-ink"
-                >
-                  {active.ctaLabel}
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+                <div className="flex flex-wrap gap-x-5 sm:gap-y-2">
+                  {active.ctas.map((cta) => (
+                    <Link
+                      key={cta.to}
+                      to={cta.to}
+                      className="group inline-flex min-h-11 items-center gap-1.5 text-sm sm:min-h-0 font-medium text-ink transition-colors hover:text-accent-ink"
+                    >
+                      {cta.label}
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -260,19 +247,25 @@ export function Surfaces() {
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   className="relative flex min-h-[300px] items-center justify-center px-4 py-6 sm:px-8 sm:py-8"
                 >
-                  <div
-                    className={cn(
-                      'w-full',
-                      activePortrait ? 'max-w-[240px] sm:max-w-[280px]' : 'max-w-[820px]',
-                    )}
-                  >
-                    <ScreenshotFrame
-                      slot={activeSlot}
-                      caption={false}
-                      className="w-full"
-                      frameClassName="!bg-white dark:!bg-[#111113]"
-                    />
-                  </div>
+                  {activeSlots.length > 1 ? (
+                    <ul
+                      tabIndex={0}
+                      aria-label={`${active.tab} screenshots`}
+                      className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:w-full lg:grid-cols-5 lg:overflow-visible lg:px-0"
+                    >
+                      {activeSlots.map((slot, index) => (
+                        <Reveal key={slot.id} as="li" delay={index * 90} className="w-[220px] shrink-0 snap-center lg:w-auto">
+                          <ScreenshotFrame slot={slot} className="transition-transform duration-500 ease-out hover:-translate-y-2" />
+                        </Reveal>
+                      ))}
+                    </ul>
+                  ) : activeSlots.length === 1 ? (
+                    <ScreenshotFrame slot={activeSlots[0]} caption={false} className="max-w-[820px]" />
+                  ) : (
+                    <span className="flex h-28 w-28 items-center justify-center rounded-[1.9rem] border border-ink/10 bg-white text-ink shadow-soft dark:border-white/10 dark:bg-[#111113]">
+                      <active.icon className="h-12 w-12" aria-hidden="true" />
+                    </span>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>

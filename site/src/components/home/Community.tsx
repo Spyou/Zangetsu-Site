@@ -1,25 +1,16 @@
 import { ArrowUpRight, Bug, GitFork, GitPullRequest, Star } from 'lucide-react'
 import { links } from '../../config/links'
 import { useReleases } from '../../hooks/useReleases'
-import { formatCompactNumber } from '../../lib/time'
 import { externalLinkProps } from '../../lib/ui'
 import { DiscordIcon, GithubIcon, RedditIcon, TelegramIcon } from '../BrandIcons'
+import { CountUp } from '../CountUp'
 import { Reveal } from '../Reveal'
 
-const discordAvatars = [
-  { initials: 'R', className: 'bg-[#fafafa] text-[#09090b]' },
-  { initials: 'M', className: 'bg-[#dc2626] text-white' },
-  { initials: 'K', className: 'bg-[#3f3f46] text-white' },
-  { initials: 'A', className: 'bg-[#a1a1aa] text-[#09090b]' },
-  { initials: 'S', className: 'bg-[#52525b] text-white' },
-]
-
 export function Community() {
-  const { stats, source } = useReleases()
-  const hasStats = stats !== null
+  const { stats, statsLive } = useReleases()
 
   return (
-    <section id="community" aria-labelledby="community-title" className="relative py-20 md:py-28">
+    <section id="community" aria-labelledby="community-title" className="relative py-14 md:py-28">
       <div className="wrap">
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="eyebrow">Community</span>
@@ -50,9 +41,9 @@ export function Community() {
               斬月
             </span>
 
-            <div className="relative grid gap-3 md:grid-cols-12 md:gap-4">
+            <div className="relative grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
               {/* Discord */}
-              <div className="flex flex-col justify-between rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-sm md:col-span-7 md:rounded-[2rem] md:p-8">
+              <div className="flex flex-col justify-between rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-sm col-span-2 md:col-span-7 md:rounded-[2rem] md:p-8">
                 <div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white text-[#09090b]">
@@ -76,19 +67,7 @@ export function Community() {
                 </div>
 
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex -space-x-2">
-                      {discordAvatars.map((avatar) => (
-                        <span
-                          key={avatar.initials}
-                          className={`flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-bold ring-2 ring-[#0d0d10] ${avatar.className}`}
-                        >
-                          {avatar.initials}
-                        </span>
-                      ))}
-                    </span>
-                    <span className="text-xs font-medium text-white/50">A friendly, helpful room</span>
-                  </div>
+                  
                   <a
                     href={links.community.discord}
                     {...externalLinkProps}
@@ -105,7 +84,7 @@ export function Community() {
               </div>
 
               {/* GitHub */}
-              <div className="flex flex-col justify-between rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-sm md:col-span-5 md:rounded-[2rem] md:p-8">
+              <div className="flex flex-col justify-between rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-sm col-span-2 md:col-span-5 md:rounded-[2rem] md:p-8">
                 <div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white text-[#09090b]">
@@ -113,12 +92,12 @@ export function Community() {
                     </span>
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white/65">
                       <span className="relative flex h-1.5 w-1.5">
-                        {hasStats && source !== 'fallback' && (
+                        {statsLive && (
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#dc2626] opacity-60" />
                         )}
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
                       </span>
-                      {hasStats ? 'Live repo stats' : 'Open source'}
+                      {statsLive ? 'Live repo stats' : 'Open source'}
                     </span>
                   </div>
                   <h3 className="mt-6 text-[1.55rem] font-medium leading-tight tracking-[-0.028em] md:text-[1.85rem]">
@@ -140,7 +119,7 @@ export function Community() {
                         Stars
                       </span>
                       <span className="mt-1.5 block font-display text-[2rem] leading-none">
-                        {hasStats ? formatCompactNumber(stats.stars) : 'Star'}
+                        <CountUp value={stats.stars} />
                       </span>
                     </a>
                     <a
@@ -153,7 +132,7 @@ export function Community() {
                         Forks
                       </span>
                       <span className="mt-1.5 block font-display text-[2rem] leading-none">
-                        {hasStats ? formatCompactNumber(stats.forks) : 'Fork'}
+                        <CountUp value={stats.forks} />
                       </span>
                     </a>
                   </div>
@@ -192,8 +171,8 @@ export function Community() {
                   />
                 </div>
                 <div className="mt-6">
-                  <p className="text-[1.05rem] font-medium tracking-[-0.02em]">Telegram channel</p>
-                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/60">
+                  <p className="text-[1.05rem] font-medium tracking-[-0.02em]">Telegram</p>
+                  <p className="mt-1.5 hidden text-[0.9375rem] leading-relaxed text-white/60 sm:block">
                     Release posts and updates, straight to your phone. @ZangetsuStream
                   </p>
                 </div>
@@ -215,15 +194,15 @@ export function Community() {
                   />
                 </div>
                 <div className="mt-6">
-                  <p className="text-[1.05rem] font-medium tracking-[-0.02em]">r/ZangetsuOfficial</p>
-                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/60">
+                  <p className="text-[1.05rem] font-medium tracking-[-0.02em]"><span className="sm:hidden">Reddit</span><span className="max-sm:hidden">r/ZangetsuOfficial</span></p>
+                  <p className="mt-1.5 hidden text-[0.9375rem] leading-relaxed text-white/60 sm:block">
                     Setups, recommendations and longer discussions on Reddit.
                   </p>
                 </div>
               </a>
 
               {/* Make it better */}
-              <div className="flex flex-col justify-between rounded-[1.5rem] border border-white/10 bg-[linear-gradient(160deg,rgba(220,38,38,0.22),rgba(255,255,255,0.035))] p-5 md:col-span-4 md:rounded-[1.75rem]">
+              <div className="flex flex-col justify-between rounded-[1.5rem] border border-white/10 bg-[linear-gradient(160deg,rgba(220,38,38,0.22),rgba(255,255,255,0.035))] p-5 col-span-2 md:col-span-4 md:rounded-[1.75rem]">
                 <div className="flex items-center justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#dc2626] text-white">
                     <GitPullRequest className="h-[18px] w-[18px]" />
@@ -237,11 +216,11 @@ export function Community() {
                   <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/60">
                     Found a bug or speak another language? Every fix counts.
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 sm:mt-4">
                     <a
                       href={links.github.newIssue}
                       {...externalLinkProps}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-[13px] sm:min-h-0 font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
                     >
                       <Bug className="h-3.5 w-3.5" aria-hidden="true" />
                       Report a bug
@@ -249,7 +228,7 @@ export function Community() {
                     <a
                       href={links.github.contributing}
                       {...externalLinkProps}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-[13px] sm:min-h-0 font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
                     >
                       Contribute
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -174,7 +174,7 @@ export function Faq() {
   const baseId = useId()
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative py-20 md:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="relative py-14 md:py-28">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Left heading */}
@@ -187,11 +187,11 @@ export function Faq() {
               Everything people ask before their first install. Still stuck? The community is quick
               to help.
             </p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
+            <div className="mt-6 flex gap-2 sm:mt-7 sm:flex-wrap sm:gap-2.5">
               <a
                 href={links.community.discord}
                 {...externalLinkProps}
-                className="group inline-flex h-11 items-center gap-2 rounded-full border border-ink/20 bg-canvas px-5 text-sm font-medium text-ink transition-colors hover:border-ink/45 hover:bg-surface dark:border-white/20 dark:hover:border-white/45"
+                className="group inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-ink/20 bg-canvas px-4 sm:px-5 text-sm font-medium text-ink transition-colors hover:border-ink/45 hover:bg-surface dark:border-white/20 dark:hover:border-white/45"
               >
                 Ask on Discord
                 <ArrowUpRight
@@ -201,9 +201,9 @@ export function Faq() {
               </a>
               <Link
                 to="/guide"
-                className="group inline-flex h-11 items-center gap-2 rounded-full border border-ink/20 bg-canvas px-5 text-sm font-medium text-ink transition-colors hover:border-ink/45 hover:bg-surface dark:border-white/20 dark:hover:border-white/45"
+                className="group inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-ink/20 bg-canvas px-4 sm:px-5 text-sm font-medium text-ink transition-colors hover:border-ink/45 hover:bg-surface dark:border-white/20 dark:hover:border-white/45"
               >
-                Read the setup guide
+                Setup guide
               </Link>
             </div>
           </Reveal>
@@ -226,7 +226,7 @@ export function Faq() {
         </div>
 
         {/* Legal disclaimer */}
-        <Reveal className="mt-14 md:mt-20" delay={60}>
+        <Reveal className="mt-10 md:mt-20" delay={60}>
           <div className="relative overflow-hidden rounded-[2rem] border border-ink/8 bg-surface p-6 dark:border-white/10 sm:p-8 md:p-10">
             <span
               aria-hidden="true"
@@ -264,11 +264,11 @@ export function Faq() {
                     body: 'Zangetsu integrates only with the official APIs of supported services. Third-party extensions are the responsibility of their creators, not the Zangetsu developer.',
                   },
                 ].map((item) => (
-                  <li key={item.title} className="flex gap-3.5 rounded-[1.25rem] border border-ink/8 bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+                  <li key={item.title} className="flex gap-3.5 sm:rounded-[1.25rem] sm:border sm:border-ink/8 sm:bg-white sm:p-5 sm:dark:border-white/10 sm:dark:bg-white/[0.04]">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" aria-hidden="true" />
                     <div>
                       <p className="text-[0.9375rem] font-medium tracking-[-0.015em] text-ink">{item.title}</p>
-                      <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
+                      <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted sm:text-[0.9375rem]">{item.body}</p>
                     </div>
                   </li>
                 ))}

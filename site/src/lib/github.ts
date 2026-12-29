@@ -3,6 +3,7 @@ import {
   FALLBACK_DESKTOP,
   FALLBACK_RELEASE_DATA,
   FALLBACK_RELEASES,
+  FALLBACK_STATS,
   type DesktopRelease,
   type ReleaseAsset,
   type ReleaseData,
@@ -10,7 +11,7 @@ import {
   type RepoStats,
 } from '../config/releases'
 
-const CACHE_KEY = 'zangetsu:github:v1'
+const CACHE_KEY = 'zangetsu:github:v2'
 const CACHE_TTL_MS = 10 * 60 * 1000
 const REQUEST_TIMEOUT_MS = 9000
 
@@ -159,7 +160,7 @@ async function fetchJson<T>(url: string, signal: AbortSignal): Promise<T> {
 
 function readCache(): ReleaseData | null {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
+    const raw = localStorage.getItem(CACHE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as CacheShape
     if (!parsed.savedAt || Date.now() - parsed.savedAt > CACHE_TTL_MS) return null
@@ -173,7 +174,7 @@ function readCache(): ReleaseData | null {
 function writeCache(data: ReleaseData) {
   try {
     const payload: CacheShape = { ...data, savedAt: Date.now() }
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(payload))
+    localStorage.setItem(CACHE_KEY, JSON.stringify(payload))
   } catch {
     /* Caching is best-effort only. */
   }
@@ -208,7 +209,7 @@ export async function loadReleaseData(): Promise<ReleaseData> {
     const repo =
       repoResult.status === 'fulfilled' && typeof repoResult.value === 'object' ? repoResult.value : null
 
-    const stats: RepoStats | null =
+    const liveStats: RepoStats | null =
       repo &&
       typeof repo.stargazers_count === 'number' &&
       typeof repo.forks_count === 'number'
@@ -218,6 +219,9 @@ export async function loadReleaseData(): Promise<ReleaseData> {
             openIssues: typeof repo.open_issues_count === 'number' ? repo.open_issues_count : 0,
           }
         : null
+
+    const stats = liveStats ?? FALLBACK_STATS
+    const statsLive = liveStats !== null
 
     const desktopList =
       desktopResult.status === 'fulfilled' && Array.isArray(desktopResult.value)
@@ -229,7 +233,7 @@ export async function loadReleaseData(): Promise<ReleaseData> {
     const desktop = desktopList[0] ?? FALLBACK_DESKTOP
 
     if (remoteReleases.length === 0) {
-      return { ...FALLBACK_RELEASE_DATA, desktop, stats, source: 'fallback' }
+      return { ...FALLBACK_RELEASE_DATA, desktop, stats, statsLive, source: 'fallback' }
     }
 
     const stable = remoteReleases.filter((release) => !release.prerelease)
@@ -237,7 +241,7 @@ export async function loadReleaseData(): Promise<ReleaseData> {
     const latest = ordered[0]
     const releases = ordered.slice(0, 4)
 
-    const data: ReleaseData = { releases, latest, desktop, stats, source: 'live' }
+    const data: ReleaseData = { releases, latest, desktop, stats, statsLive, source: 'live' }
     writeCache(data)
     return data
   } catch {

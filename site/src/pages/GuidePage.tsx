@@ -7,6 +7,7 @@ import {
   BookOpen,
   CalendarDays,
   Check,
+  Copy,
   Download,
   EyeOff,
   Info,
@@ -300,7 +301,7 @@ function DownloadsSectionContent() {
     <>
       <div className={cn(cardBase, 'mt-8 overflow-hidden')}>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-left">
+          <table className="stack-table w-full border sm:min-w-[640px]-collapse text-left">
             <caption className="sr-only">
               Zangetsu builds and which device each one is for
             </caption>
@@ -333,7 +334,6 @@ function DownloadsSectionContent() {
           </table>
         </div>
       </div>
-      <p className="mt-2.5 px-1 text-xs text-faint sm:hidden">Swipe the table sideways to see every column.</p>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Reveal className={cn(cardBase, 'p-5 sm:p-6')}>
@@ -406,25 +406,30 @@ function DownloadsSectionContent() {
 /* -------------------------------------------------------------------------- */
 
 function RepoUrl({ repo }: { repo: RepositoryEntry }) {
-  if (repo.url) {
-    return (
-      <a
-        href={repo.url}
-        {...externalLinkProps}
-        className="inline-flex items-center gap-1 font-mono text-[11.5px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-crimson"
-      >
-        Open repo
-        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-      </a>
-    )
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(repo.url)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // Clipboard blocked: show the URL selected so it can still be copied by hand.
+      window.prompt('Copy this repository URL', repo.url)
+    }
   }
+
   return (
-    <span
-      title={repo.todo}
-      className="inline-flex items-center gap-1 rounded-full border border-ink/10 bg-white px-2 py-0.5 text-[11px] font-medium text-faint dark:border-white/10 dark:bg-white/[0.05]"
+    <button
+      type="button"
+      onClick={copy}
+      title={repo.url}
+      aria-label={`Copy the ${repo.name} repository URL`}
+      className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 text-[12px] font-medium text-canvas transition-opacity hover:opacity-85"
     >
-      URL pending
-    </span>
+      {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy URL'}</span>
+    </button>
   )
 }
 
@@ -435,7 +440,7 @@ function SourcesSectionContent() {
       <Reveal className={cn(cardBase, 'mt-8 p-5 sm:p-6')}>
         <p className="text-[13px] font-medium text-faint">The exact menu path</p>
         <ol className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-2.5">
-          {['Settings', 'Sources', 'Pick an ecosystem', 'Add repository', 'Paste the URL', 'Install sources'].map(
+          {['Settings', 'Sources', 'Manage sources', 'Pick an ecosystem', 'Add repository', 'Paste the URL', 'Install sources'].map(
             (step, index) => (
               <li key={step} className="flex items-center gap-2">
                 <span
@@ -448,7 +453,7 @@ function SourcesSectionContent() {
                 >
                   {step}
                 </span>
-                {index < 5 && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />}
+                {index < 6 && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />}
               </li>
             ),
           )}
@@ -468,7 +473,9 @@ function SourcesSectionContent() {
                   loading="lazy"
                   decoding="async"
                   className={cn(
-                    'h-full w-full object-contain p-1.5',
+                    'h-full w-full object-contain',
+                    // Our icon has its own dark background, so it fills the rounded tile.
+                    ecosystem.id !== 'zangetsu-js' && 'p-1.5',
                     ecosystem.keepLogoOnDark && 'logo-img logo-keep',
                   )}
                 />
@@ -489,7 +496,7 @@ function SourcesSectionContent() {
                         : 'bg-white text-faint ring-1 ring-ink/8 dark:bg-white/[0.06] dark:text-white/55 dark:ring-white/10',
                     )}
                   >
-                    {ecosystem.worksOnIos ? 'Works on iOS' : 'Android only'}
+                    {ecosystem.worksOnIos ? 'Android & iOS' : 'Android only'}
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] leading-relaxed text-muted">{ecosystem.description}</p>
@@ -504,7 +511,7 @@ function SourcesSectionContent() {
           <p>
             CloudStream, Aniyomi and Mihon repositories work on{' '}
             <span className="font-medium text-ink">Android only</span> — they do not run on iOS.
-            Zangetsu JS sources, the player, downloads and trackers all work on iOS.
+            Everything else listed here runs on both.
           </p>
         </Callout>
       </Reveal>
@@ -513,13 +520,13 @@ function SourcesSectionContent() {
       <div className="mt-10">
         <h3 className="text-[1.15rem] font-medium tracking-[-0.02em] text-ink">Repositories</h3>
         <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">
-          Add one of these repository URLs under the matching ecosystem in{' '}
-          <span className="font-medium text-ink">Settings → Sources</span>.
+          Copy a URL, then paste it under the matching ecosystem in{' '}
+          <span className="font-medium text-ink">Settings → Sources → Manage sources</span>.
         </p>
 
         <Reveal className={cn(cardBase, 'mt-4 overflow-hidden')}>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left">
+            <table className="stack-table w-full border sm:min-w-[680px]-collapse text-left">
               <caption className="sr-only">
                 Zangetsu source repositories, their content type, ecosystem and maintainer
               </caption>
@@ -566,7 +573,7 @@ function SourcesSectionContent() {
                         {repo.ecosystem}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 text-[0.875rem] text-muted sm:px-6">
+                    <td className="px-5 py-3.5 text-[0.875rem] text-muted max-sm:hidden sm:px-6">
                       {repo.maintainer === 'official' ? 'Project (official)' : 'Third-party (community)'}
                     </td>
                     <td className="px-5 py-3.5 sm:px-6">
@@ -578,15 +585,10 @@ function SourcesSectionContent() {
             </table>
           </div>
         </Reveal>
-        <p className="mt-2.5 px-1 text-xs text-faint sm:hidden">Swipe the table sideways to see every column.</p>
 
         <div className="mt-4">
           <Callout tone="info" icon={ShieldCheck} title="Official vs. community repositories">
             <p>{repositoryDisclaimer}</p>
-            <p className="text-[12.5px] text-faint">
-              Repository URLs marked “URL pending” are still being verified and will be linked here
-              once confirmed.
-            </p>
           </Callout>
         </div>
       </div>
@@ -961,7 +963,7 @@ export function GuidePage() {
                 icon={Layers}
               >
                 Everything you watch or read comes from sources you add yourself. Zangetsu supports
-                five ecosystems, each with its own repository format.
+                eight ecosystems, each with its own format.
               </SectionHeader>
               <SourcesSectionContent />
             </section>

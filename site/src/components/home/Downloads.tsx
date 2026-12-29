@@ -9,8 +9,6 @@ import {
   FileArchive,
   Info,
   Monitor,
-  RefreshCw,
-  ShieldCheck,
   Smartphone,
   Tv,
 } from 'lucide-react'
@@ -39,6 +37,13 @@ const tabs: TabDef[] = [
   { key: 'ios', label: 'iOS & Apple TV', shortLabel: 'iOS & tvOS', icon: AppleIcon },
   { key: 'windows', label: 'Windows', shortLabel: 'Windows', icon: WindowsIcon },
 ]
+
+/** Open on the visitor's own platform; Android for everything we can't tell. */
+const defaultPlatform: PlatformKey = /iPhone|iPad|iPod/.test(navigator.userAgent)
+  ? 'ios'
+  : /Windows NT/.test(navigator.userAgent)
+    ? 'windows'
+    : 'android'
 
 function isPlatformKey(value: string | null): value is PlatformKey {
   return value === 'android' || value === 'android-tv' || value === 'ios' || value === 'windows'
@@ -212,10 +217,10 @@ function NoteCard({
   )
 }
 
-function releaseFallbackLink(label = 'Open GitHub Releases') {
+function releaseFallbackLink(label: string, href: string = links.github.releases) {
   return (
     <a
-      href={links.github.releases}
+      href={href}
       {...externalLinkProps}
       className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline"
     >
@@ -258,7 +263,6 @@ function AndroidPanel() {
   const arm64 = resolveAsset(releases, 'arm64', latest)
   const armv7 = resolveAsset(releases, 'armv7', latest)
   const universal = resolveAsset(releases, 'universal', latest)
-  const tvBeta = resolveAsset(releases, 'tv', latest)
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr] lg:gap-5">
@@ -294,17 +298,6 @@ function AndroidPanel() {
           meta={[`v${universal.release.version}`, universal.size || 'Size on GitHub', 'All architectures']}
           href={universal.href}
         />
-        <div className="sm:col-span-2">
-          <VariantCard
-            icon={Tv}
-            title="Android TV build (beta)"
-            badge="For TV boxes"
-            description="Use this build on Android TV, Google TV and TV boxes — many of them are 32-bit, so the phone build can crash. Prefer the universal APK if the TV build misbehaves."
-            fileName={tvBeta.fileName ?? `Zangetsu-v${latest.version}-tv-beta.apk`}
-            meta={[`v${tvBeta.release.version}`, tvBeta.size || 'Size on GitHub', 'D-pad remote ready']}
-            href={tvBeta.href}
-          />
-        </div>
       </div>
 
       <div className="flex flex-col gap-4 lg:gap-5">
@@ -325,24 +318,6 @@ function AndroidPanel() {
             </>,
           ]}
         />
-        <div className="rounded-[1.65rem] border border-ink/8 bg-white p-5 dark:border-white/10 dark:bg-transparent sm:p-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.8rem] bg-surface text-ink">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <p className="text-[0.9375rem] font-medium tracking-[-0.015em]">Every build is open source</p>
-          </div>
-          <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-            No ads, no trackers, no telemetry. Inspect the code or build it yourself any time.
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link to="/guide#install" className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent-ink">
-              Full setup guide
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-            {releaseFallbackLink('All releases')}
-          </div>
-        </div>
       </div>
     </div>
   )
@@ -416,13 +391,6 @@ function AndroidTvPanel() {
             'Many TV boxes are 32-bit — the arm64 phone build can crash on them, so use the TV or universal build.',
           ]}
         />
-        <div className="rounded-[1.65rem] border border-ink/8 bg-white p-5 dark:border-white/10 dark:bg-transparent sm:p-6">
-          <p className="text-[0.9375rem] leading-relaxed text-muted">
-            Setting up on a new TV? The step-by-step walkthrough covers installing without a Play
-            Store listing.
-          </p>
-          <div className="mt-3">{releaseFallbackLink('Browse all releases')}</div>
-        </div>
       </div>
     </div>
   )
@@ -557,22 +525,13 @@ function IosPanel() {
             'TestFlight builds expire after 90 days — update through TestFlight when a new build ships.',
           ]}
         />
-        <div className="rounded-[1.65rem] border border-ink/8 bg-white p-5 dark:border-white/10 dark:bg-transparent sm:p-6">
-          <p className="text-[13px] font-medium text-faint">Latest stable channel</p>
-          <p className="mt-2 font-display text-[2rem] leading-none text-ink">v{latest.version}</p>
-          <p className="mt-2 text-[0.875rem] leading-relaxed text-muted">
-            Android releases ship most often. Apple builds are attached when available, and the
-            download above always points to the newest release that carries one.
-          </p>
-          <div className="mt-4">{releaseFallbackLink('See every release')}</div>
-        </div>
       </div>
     </div>
   )
 }
 
 function WindowsPanel() {
-  const { desktop, latest } = useReleases()
+  const { desktop } = useReleases()
   const installer = findAsset([desktop], 'desktopInstaller')
   const portable = findAsset([desktop], 'desktopPortable')
 
@@ -652,7 +611,7 @@ function WindowsPanel() {
               folder — handy for a USB stick or a second PC.
             </p>
           </div>
-          <div className="mt-4">{releaseFallbackLink(desktop.assets.length ? `All desktop releases (v${desktop.version})` : 'Desktop releases on GitHub')}</div>
+          <div className="mt-4">{releaseFallbackLink(desktop.assets.length ? `All desktop releases (v${desktop.version})` : 'Desktop releases on GitHub', links.github.desktopReleases)}</div>
         </div>
 
         <div className="flex flex-col justify-between rounded-[1.65rem] border border-ink/8 bg-surface p-5 dark:border-white/10 sm:p-6">
@@ -687,20 +646,6 @@ function WindowsPanel() {
             'Found a bug? Open it on the Zangetsu-Desktop repository so it reaches the right maintainer.',
           ]}
         />
-        <div className="rounded-[1.65rem] border border-ink/8 bg-white p-5 dark:border-white/10 dark:bg-transparent sm:p-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.8rem] bg-surface text-ink">
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <p className="text-[0.9375rem] font-medium tracking-[-0.015em]">Release status</p>
-          </div>
-          <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-            Desktop beta <span className="font-semibold text-ink">v{desktop.version}</span>
-            {formatReleaseDate(desktop.publishedAt) ? ` · ${formatReleaseDate(desktop.publishedAt)}` : ''}. The
-            main Zangetsu app is at <span className="font-semibold text-ink">v{latest.version}</span>.
-          </p>
-          <div className="mt-4">{releaseFallbackLink('Desktop releases')}</div>
-        </div>
       </div>
     </div>
   )
@@ -725,7 +670,7 @@ export function Downloads() {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const param = searchParams.get('platform')
-  const activeKey: PlatformKey = isPlatformKey(param) ? param : 'android'
+  const activeKey: PlatformKey = isPlatformKey(param) ? param : defaultPlatform
   const activeIndex = tabs.findIndex((tab) => tab.key === activeKey)
   const Panel = panels[activeKey]
 
@@ -735,7 +680,7 @@ export function Downloads() {
       setSearchParams(
         (previous) => {
           const next = new URLSearchParams(previous)
-          if (key === 'android') next.delete('platform')
+          if (key === defaultPlatform) next.delete('platform')
           else next.set('platform', key)
           return next
         },
@@ -758,7 +703,7 @@ export function Downloads() {
   }
 
   return (
-    <section id="downloads" aria-labelledby="downloads-title" className="relative py-20 md:py-28">
+    <section id="downloads" aria-labelledby="downloads-title" className="relative py-14 md:py-28">
       <div className="wrap">
         <Reveal className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -787,12 +732,12 @@ export function Downloads() {
 
         <Reveal className="mt-9 md:mt-11" delay={60}>
           {/* Platform tabs */}
-          <div className="flex justify-start overflow-x-auto pb-1 lg:justify-center">
+          <div className="flex pb-1 lg:justify-center">
             <div
               role="tablist"
               aria-label="Choose a platform"
               onKeyDown={onKeyDown}
-              className="no-scrollbar flex items-center gap-0.5 rounded-full border border-ink/12 bg-white p-1 shadow-[0_1px_2px_rgba(9,9,11,0.04)] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none"
+              className="flex w-full items-center gap-0.5 rounded-full sm:w-auto border border-ink/12 bg-white p-1 shadow-[0_1px_2px_rgba(9,9,11,0.04)] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none"
             >
               {tabs.map((tab, index) => {
                 const selected = tab.key === activeKey
@@ -810,7 +755,7 @@ export function Downloads() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => selectTab(tab.key)}
                     className={cn(
-                      'relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium tracking-[-0.012em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson sm:px-5',
+                      'relative inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-1 text-[12.5px] sm:h-10 sm:flex-none sm:px-4 sm:text-[13.5px] font-medium tracking-[-0.012em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson sm:px-5',
                       selected ? 'text-canvas' : 'text-muted hover:text-ink',
                     )}
                   >
@@ -823,7 +768,7 @@ export function Downloads() {
                       />
                     )}
                     <tab.icon
-                      className={cn('relative z-10 h-4 w-4', selected ? 'text-crimson' : 'text-muted')}
+                      className={cn('relative z-10 hidden h-4 w-4 sm:block', selected ? 'text-crimson' : 'text-muted')}
                       aria-hidden="true"
                     />
                     <span className="relative z-10">

@@ -1,6 +1,15 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+/** Section names used by the previous guide, so old shared links still land. */
+const LEGACY_ANCHORS: Record<string, string> = {
+  // Also used by the legacy /install/ redirect.
+  start: 'install',
+  watch: 'features',
+  playback: 'troubleshooting',
+  tv: 'android-tv',
+}
+
 interface ScrollState {
   keepScroll?: boolean
 }
@@ -28,8 +37,10 @@ export function ScrollManager() {
     }
 
     const rawId = decodeURIComponent(hash.slice(1))
-    // The legacy /install/ redirect links to /guide/#start.
-    const id = rawId === 'start' ? 'install' : rawId
+    const id =
+      pathname.startsWith('/guide') && rawId === 'faq'
+        ? 'troubleshooting'
+        : (LEGACY_ANCHORS[rawId] ?? rawId)
     const tryScroll = (attempt: number) => {
       const target = document.getElementById(id)
       if (target) {

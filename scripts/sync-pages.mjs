@@ -57,12 +57,34 @@ function copyDir(from, to) {
 
 copyDir(dist, root)
 
-const html = fs.readFileSync(distIndex)
+const html = fs.readFileSync(distIndex, 'utf8')
+
+function replaceAll(source, pairs) {
+  return pairs.reduce((text, [from, to]) => {
+    assert(text.includes(from), `index.html no longer contains: ${from}`)
+    return text.replaceAll(from, to)
+  }, source)
+}
+
+// Search engines and link previews read the raw HTML, so give each route its own.
+const routeHtml = {
+  '404.html': html,
+  'guide/index.html': replaceAll(html, [
+    ['<title>Zangetsu — Anime, movies, manga & light novels in one place</title>', '<title>Guide — Zangetsu</title>'],
+    ['<link rel="canonical" href="https://zangetsu.online/" />', '<link rel="canonical" href="https://zangetsu.online/guide/" />'],
+    ['property="og:url" content="https://zangetsu.online/"', 'property="og:url" content="https://zangetsu.online/guide/"'],
+    ['Zangetsu — Everything you watch & read, in one place', 'Zangetsu — Guide'],
+    ['Anime, movies, TV, manga and light novels. Tracked, synced and ready to play. Free, open source, zero ads.', 'Installing, adding sources, fixing playback, and Android TV setup.'],
+  ]),
+  'reset-password/index.html': replaceAll(html, [
+    ['<link rel="canonical" href="https://zangetsu.online/" />', '<meta name="robots" content="noindex" />'],
+  ]),
+}
 // GitHub Pages has no SPA rewrite: 404.html and per-route index.html copies
 // let deep links like /guide, /reset-password and /install/ reach the app.
-for (const routeFile of ['404.html', 'guide/index.html', 'reset-password/index.html']) {
+for (const [routeFile, content] of Object.entries(routeHtml)) {
   fs.mkdirSync(path.dirname(path.join(root, routeFile)), { recursive: true })
-  fs.writeFileSync(path.join(root, routeFile), html)
+  fs.writeFileSync(path.join(root, routeFile), content)
 }
 
 const required = [

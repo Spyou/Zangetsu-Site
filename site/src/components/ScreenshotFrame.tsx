@@ -65,7 +65,7 @@ export function ScreenshotFrame({
         )}
       >
         {/* Missing / loading placeholder — minimal, honest, never fake UI. */}
-        {state !== 'ready' && (
+        {state === 'missing' && (
           <div
             role="img"
             aria-label={`Screenshot slot ${slot.filename}: ${slot.alt}`}

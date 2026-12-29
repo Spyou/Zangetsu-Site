@@ -19,13 +19,14 @@ Expected filenames (JPG preferred; PNG or WebP with the same base name also work
   Surface Switcher
     surface-android-phone.jpg  Android phone UI (portrait, 9:20)
     surface-android-tv.jpg     Android TV 10-foot D-pad UI (landscape, 16:9)
-    surface-ios.jpg            iPhone TestFlight build UI (portrait, 9:19.5)
+    mobile-overview.jpg        Title overview with cast (portrait, 9:20)
+    mobile-search.jpg          Search results (portrait, 9:20)
+    mobile-manga.jpg           Manga home (portrait, 9:20)
+    mobile-novels.jpg          Light novel home (portrait, 9:20)
     surface-windows.jpg        Zangetsu Desktop beta window (landscape, 16:10)
 
   Key Feature Highlights
     feature-player.jpg         Video player in playback (landscape, 20:9)
-    feature-tv.jpg             Android TV 10-foot D-pad UI (landscape, 16:9)
-    feature-desktop.jpg        Zangetsu Desktop beta window (landscape, 16:10)
     feature-manga.jpg          Manga reader (portrait, 9:20)
     feature-light-novel.jpg    Light novel reader (portrait, 9:20)
     feature-sources.jpg        Settings -> Sources screen (portrait, 9:20)

@@ -18,7 +18,9 @@ const ecosystems: EcosystemItem[] = [
   { name: 'Aniyomi', logo: '/logos/aniyomi.png' },
   { name: 'Mihon', logo: '/logos/mihon.png' },
   { name: 'LNReader', logo: '/logos/lnreader.png' },
-  { name: 'Nuvio JS', logo: '/logos/nuvio.png' },
+  { name: 'Nuvio', logo: '/logos/nuvio.png' },
+  { name: 'Stremio', logo: '/logos/stremio.png' },
+  { name: 'Mangayomi', logo: '/logos/mangayomi.png' },
 ]
 
 function LogoRow({ duplicate = false }: { duplicate?: boolean }) {
@@ -56,7 +58,7 @@ function LogoRow({ duplicate = false }: { duplicate?: boolean }) {
 
 export function EcosystemMarquee() {
   return (
-    <section aria-label="Ecosystem and integrations" className="py-12 md:py-16">
+    <section aria-label="Ecosystem and integrations" className="py-6 md:py-16">
       <div className="wrap">
         <p className="text-center text-[1.0625rem] font-medium tracking-[-0.018em] text-ink md:text-[1.1875rem]">
           Works with the trackers, engines &amp; source ecosystems you already use

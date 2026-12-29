@@ -37,7 +37,9 @@ export interface ReleaseData {
   releases: ReleaseInfo[]
   latest: ReleaseInfo
   desktop: DesktopRelease
-  stats: RepoStats | null
+  stats: RepoStats
+  /** False while showing the saved counts instead of GitHub's current ones. */
+  statsLive: boolean
   source: ReleaseSource
 }
 
@@ -106,10 +108,14 @@ export const FALLBACK_DESKTOP: DesktopRelease = {
   assets: [],
 }
 
+/** Real counts as of 2026-12-29, shown when GitHub's API is rate-limited or unreachable. */
+export const FALLBACK_STATS: RepoStats = { stars: 728, forks: 87, openIssues: 0 }
+
 export const FALLBACK_RELEASE_DATA: ReleaseData = {
   releases: FALLBACK_RELEASES,
   latest: FALLBACK_RELEASES[0],
   desktop: FALLBACK_DESKTOP,
-  stats: null,
+  stats: FALLBACK_STATS,
+  statsLive: false,
   source: 'loading',
 }

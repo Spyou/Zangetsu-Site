@@ -46,16 +46,7 @@ function BrandPanel() {
       </span>
 
       <div className="relative flex items-center gap-3">
-        <img
-          src="/brand/zangetsu-mark.png"
-          alt=""
-          width={40}
-          height={40}
-          className="h-10 w-10 rounded-[12px] object-cover ring-1 ring-white/15"
-        />
-        <span className="text-[1.35rem] font-bold leading-none tracking-[-0.04em]">
-          ZANGE<span className="text-[#f87171]">†</span>SU
-        </span>
+        <img src="/brand/zangetsu-logo-for-dark.png" alt="Zangetsu" width={650} height={120} className="h-10 w-auto" />
         <span className="ml-1 h-4 w-px bg-white/15" aria-hidden="true" />
         <KanjiMark className="text-white/45" />
       </div>

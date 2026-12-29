@@ -144,7 +144,7 @@ export function Changelog() {
   }
 
   return (
-    <section id="changelog" aria-labelledby="changelog-title" className="relative py-20 md:py-28">
+    <section id="changelog" aria-labelledby="changelog-title" className="relative py-14 md:py-28">
       <div className="wrap">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -169,7 +169,7 @@ export function Changelog() {
               onClick={() => scrollByCard(-1)}
               disabled={!canLeft}
               aria-label="Scroll to newer releases"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/12 bg-white text-ink transition-colors hover:border-ink/30 hover:bg-surface disabled:opacity-35 dark:border-white/12 dark:bg-white/[0.05] xl:hidden"
+              className="hidden h-11 w-11 items-center sm:inline-flex justify-center rounded-full border border-ink/12 bg-white text-ink transition-colors hover:border-ink/30 hover:bg-surface disabled:opacity-35 dark:border-white/12 dark:bg-white/[0.05] xl:hidden"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -178,14 +178,14 @@ export function Changelog() {
               onClick={() => scrollByCard(1)}
               disabled={!canRight}
               aria-label="Scroll to older releases"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/12 bg-white text-ink transition-colors hover:border-ink/30 hover:bg-surface disabled:opacity-35 dark:border-white/12 dark:bg-white/[0.05] xl:hidden"
+              className="hidden h-11 w-11 items-center sm:inline-flex justify-center rounded-full border border-ink/12 bg-white text-ink transition-colors hover:border-ink/30 hover:bg-surface disabled:opacity-35 dark:border-white/12 dark:bg-white/[0.05] xl:hidden"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <a
               href={links.github.releases}
               {...externalLinkProps}
-              className="group ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-canvas transition-opacity hover:opacity-85"
+              className="group inline-flex sm:ml-1 h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-canvas transition-opacity hover:opacity-85"
             >
               All releases
               <ArrowUpRight
@@ -199,7 +199,7 @@ export function Changelog() {
         <Reveal className="mt-9 md:mt-12" delay={70}>
           <div
             ref={scrollerRef}
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 pt-1 sm:-mx-8 sm:px-8 md:gap-5 xl:mx-0 xl:grid xl:grid-cols-4 xl:overflow-visible xl:px-0 xl:pb-0"
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 md:scroll-px-8 pb-3 pt-1 md:-mx-8 md:px-8 md:gap-5 xl:mx-0 xl:grid xl:grid-cols-4 xl:overflow-visible xl:px-0 xl:pb-0"
           >
             {releases.slice(0, 4).map((release, index) => (
               <div key={release.tag} className="w-[82vw] max-w-[360px] shrink-0 snap-start sm:w-[360px] xl:w-auto xl:max-w-none">
