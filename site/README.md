@@ -81,7 +81,8 @@ public/
   screenshots/      Generated .webp screenshots (created by `pnpm screenshots:prep`)
   logos/            Third-party tracker / ecosystem icons (rendered monochrome)
   favicon.png
-  og.png            Social share image (1200×630)
+  share.jpg         Social share image (1200×630), rendered from scripts/og.html
+  og.png            Previous share image, kept for old links
   site.webmanifest, robots.txt, sitemap.xml, _redirects
 src/
   components/       Navbar, Footer, ThemeToggle, BrandIcons, Reveal, ScrollManager, ScreenshotFrame…

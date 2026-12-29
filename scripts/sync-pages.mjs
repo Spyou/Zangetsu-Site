@@ -27,6 +27,7 @@ const generatedFiles = [
   '_redirects',
   'favicon.png',
   'og.png',
+  'share.jpg',
   'robots.txt',
   'sitemap.xml',
   'site.webmanifest',
