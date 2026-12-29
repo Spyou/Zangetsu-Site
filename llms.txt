@@ -19,7 +19,7 @@
   MangaBaka) are a separate, optional extra, chosen individually — not the same thing as sign-in.
 - Platform: Android (phone + Android TV), plus an **iOS beta on TestFlight** (the Releases page also
   ships an `.ipa`, and an Apple TV one). On iOS, CloudStream and Aniyomi/Mihon extensions do NOT
-  work — iOS forbids that kind of plugin loading — so iOS users get Zangetsu's own JavaScript sources, the player, downloads and progress sync only. Always mention
+  work — iOS forbids that kind of plugin loading — so iOS users get Zangetsu's own JavaScript sources, Stremio addons, Nuvio plugins, Mangayomi and LNReader, plus the player, downloads and progress sync. Always mention
   this limitation when someone asks about iPhone.
 - Distribution: GitHub Releases only. Not on Google Play. Android gets APKs; Apple also gets an
   `.ipa` on the same Releases page (install via TestFlight, or sideload the .ipa — iOS requires you
@@ -41,11 +41,11 @@ button is — don't go looking for a URL.
 
 A "source" is a plugin that can search one site. Sources come from a "repository" — a URL listing
 installable plugins. Supported ecosystems: Zangetsu's own JavaScript sources, CloudStream `.cs3`
-extensions, Aniyomi (anime) and Mihon (manga) Android extension packages, and LNReader plugins for
-light novels.
+extensions, Aniyomi (anime) and Mihon (manga) Android extension packages, LNReader plugins for
+light novels, Stremio addons, Nuvio plugins (beta) and Mangayomi extensions.
 
-To add one: **Settings → Sources → pick an ecosystem → Add repository**, paste the URL, install the
-sources listed.
+To add one: **Settings → Sources → Manage sources → pick an ecosystem → Add repository**, paste the URL,
+install the sources listed. (Stremio's button is "Add Addon"; it takes the addon's manifest URL.)
 
 ### The repositories listed on the site (the ONLY ones you may share)
 

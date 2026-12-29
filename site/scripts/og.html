@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zangetsu — Open Graph card (render at 1200x630 to public/og.png)</title>
+    <style>
+      @font-face { font-family: 'Cinzel'; font-weight: 400 900; src: url('../public/fonts/cinzel-latin.woff2') format('woff2'); }
+      @font-face { font-family: 'Google Sans Flex'; font-weight: 100 1000; src: url('../public/fonts/google-sans-flex-latin.woff2') format('woff2'); }
+      * { box-sizing: border-box; margin: 0; }
+      body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #09090b; color: #fff;
+        font-family: 'Google Sans Flex', sans-serif; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+      .mark { position: absolute; right: -90px; top: 0; width: 640px; opacity: 0.12; }
+      .logo { width: 400px; }
+      h1 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 72px; line-height: 1; letter-spacing: -0.01em; }
+      p { margin-top: 24px; font-size: 25px; color: #a7a7b2; }
+      .foot { display: flex; justify-content: space-between; font-size: 21px; color: #a7a7b2; }
+      .foot b { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <img class="mark" src="../public/brand/zangetsu-mark-512.png" alt="" />
+    <img class="logo" src="../public/brand/zangetsu-logo-for-dark.png" alt="" />
+    <div>
+      <h1>Everything you watch<br />&amp; read, in one place.</h1>
+      <p>Anime, movies, TV, manga &amp; light novels. Free, open source, zero ads.</p>
+    </div>
+    <div class="foot"><span>Android · Android TV · iOS · Apple TV · Windows</span><b>zangetsu.online</b></div>
+  </body>
+</html>

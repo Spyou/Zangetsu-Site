@@ -1,0 +1,462 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Google Sans Flex — the exact variable family antigravity.google is set in (self-hosted, OFL).
+   Optical sizing (opsz 1..144) and weight (1..1000) are both live axes in the file. */
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/google-sans-flex-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/google-sans-flex-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Cinzel — Roman capitals matching the ZANGE†SU lettering. Headings only (self-hosted, OFL). */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/cinzel-latin.woff2') format('woff2');
+}
+
+@theme inline {
+  --font-sans: 'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-heading: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  /* Only kanji watermarks and wordmark accents use a serif face; the site itself is all Google Sans. */
+  --font-serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Iowan Old Style', Georgia, 'Times New Roman',
+    serif;
+  --font-mono: 'Google Sans Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-crimson: #dc2626;
+  --color-crimson-strong: #b91c1c;
+  --color-rose: #e11d48;
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-obsidian: #09090b;
+  --color-obsidian-2: #111113;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+
+  --breakpoint-xs: 26rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #ededf0;
+  --ink: #09090b;
+  --muted: #52525b;
+  --faint: #71717a;
+  --line: rgba(9, 9, 11, 0.09);
+  --line-strong: rgba(9, 9, 11, 0.16);
+  --accent: #dc2626;
+  --accent-strong: #b91c1c;
+  --accent-ink: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --shadow-soft: 0 24px 70px -34px rgba(9, 9, 11, 0.24), 0 8px 24px -18px rgba(9, 9, 11, 0.14);
+  --shadow-lift: 0 30px 80px -38px rgba(9, 9, 11, 0.32), 0 12px 30px -20px rgba(9, 9, 11, 0.16);
+
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-2: #18181b;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --faint: #8f8f99;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.19);
+  --accent: #dc2626;
+  --accent-strong: #b91c1c;
+  --accent-ink: #f87171;
+  --accent-soft: rgba(220, 38, 38, 0.14);
+  --nav-bg: rgba(9, 9, 11, 0.8);
+  --shadow-soft: 0 28px 80px -38px rgba(0, 0, 0, 0.85), 0 10px 28px -20px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 34px 90px -40px rgba(0, 0, 0, 0.9), 0 14px 32px -22px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+  }
+
+  html.dark {
+    background: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  img,
+  svg {
+    flex-shrink: 0;
+  }
+
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Display type is set in the brand lettering; everything else stays in Google Sans. */
+  .font-display {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 3.3vw, 2.95rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title-sm {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+    line-height: 1.14;
+    letter-spacing: 0;
+  }
+
+  /* Section kicker, Antigravity style: a calm sentence-case label, not a tracked uppercase chip. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.006em;
+    color: var(--muted);
+  }
+
+  .nav-glass {
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+
+
+  .dot-grid {
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .stage-bg {
+    background-color: var(--surface);
+    background-image:
+      radial-gradient(58% 62% at 50% 42%, rgba(220, 38, 38, 0.085), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 38%);
+  }
+
+  .dark .stage-bg {
+    background-image:
+      radial-gradient(58% 62% at 50% 42%, rgba(220, 38, 38, 0.12), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 42%);
+  }
+
+
+  /* ---------- Brand logos in monochrome ---------- */
+  .logo-img {
+    filter: grayscale(1) contrast(1.04);
+    opacity: 0.84;
+    transition: opacity 0.25s ease;
+  }
+
+  .dark .logo-img {
+    filter: grayscale(1) invert(1) contrast(1.04);
+    opacity: 0.8;
+  }
+
+  .group:hover .logo-img {
+    opacity: 1;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.985);
+    transition:
+      opacity 0.75s var(--ease-out-expo),
+      transform 0.75s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* ---------- Hero sword slash: one red cut behind the headline, then gone ---------- */
+  .hero-slash {
+    position: absolute;
+    inset: 50% -6% auto;
+    z-index: -1;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--accent) 55%, #fff 96%, transparent);
+    box-shadow: 0 0 26px var(--accent);
+    opacity: 0;
+    transform: rotate(-9deg) scaleX(0);
+    transform-origin: left;
+    animation: hero-slash 1.1s 0.15s var(--ease-out-expo);
+  }
+
+  @keyframes hero-slash {
+    0% {
+      opacity: 1;
+      transform: rotate(-9deg) scaleX(0);
+    }
+    55% {
+      opacity: 0.9;
+      transform: rotate(-9deg) scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(-9deg) scaleX(1) scaleY(0.2);
+    }
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee-wrap {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration, 44s) linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* ---------- Misc ---------- */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .form-input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 0.9rem 3rem 0.9rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .form-input::placeholder {
+    color: var(--faint);
+  }
+
+  .form-input:hover {
+    border-color: var(--faint);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .form-input[aria-invalid='true'] {
+    border-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Logos shown on fixed white tiles keep their dark ink even in dark mode. */
+.dark .logo-img.logo-keep {
+  filter: grayscale(1) contrast(1.04);
+  opacity: 0.9;
+}
+
+/* Guide tables become plain stacked rows on phones. Unlayered so it beats the cell padding utilities. */
+@media (max-width: 639px) {
+  .stack-table,
+  .stack-table tbody {
+    display: block;
+  }
+
+  .stack-table thead {
+    display: none;
+  }
+
+  .stack-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding: 0.95rem 1.25rem;
+  }
+
+  .stack-table :is(th, td) {
+    padding: 0;
+  }
+
+  .stack-table tbody th {
+    flex-basis: 100%;
+  }
+}

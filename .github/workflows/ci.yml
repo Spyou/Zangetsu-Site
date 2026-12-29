@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.31.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - run: pnpm run setup
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Verify committed Pages output is up to date
+        run: git diff --exit-code -- index.html 404.html assets fonts logos guide install reset-password open pair tv-connect CNAME llms.txt apple-touch-icon.png favicon-16.png favicon-32.png icon-512.png google80230723763420b3.html

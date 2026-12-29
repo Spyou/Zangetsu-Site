@@ -1,0 +1,14 @@
+{
+  "name": "zangetsu-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "pnpm --dir site install --frozen-lockfile",
+    "dev": "pnpm --dir site dev",
+    "build": "pnpm --dir site build && node scripts/sync-pages.mjs",
+    "lint": "pnpm --dir site lint",
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs",
+    "screenshots:prep": "pnpm --dir site screenshots:prep",
+    "preview": "pnpm --dir site preview"
+  }
+}
